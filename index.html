@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dashboard interactivo de caracterización de beneficiarios GOYN Barranquilla.">
+  <title>Caracterización GOYN Barranquilla</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <nav class="topbar" aria-label="Encabezado principal">
+        <div class="brand">
+          <img src="logo.png" alt="Logo GOYN Barranquilla" class="brand-logo">
+          <div>
+            <p class="eyebrow">GOYN Barranquilla</p>
+            <h1>Caracterización de beneficiarios</h1>
+          </div>
+        </div>
+        <div class="status-pill" id="loadStatus">Cargando datos</div>
+      </nav>
+
+      <section class="hero-content">
+        <div class="hero-copy">
+          <h2>Dashboard interactivo para orientar proyectos de orientación socio ocupacional</h2>
+          <p>Este visor resume información de caracterización, educación, empleo, habilidades, bienestar y participación cultural de jóvenes vinculados a organizaciones beneficiarias.</p>
+        </div>
+        <div class="selector-card">
+          <label for="organizationSelect">Selecciona una organización</label>
+          <select id="organizationSelect" disabled>
+            <option value="">Cargando organizaciones...</option>
+          </select>
+          <p id="selectorHint">Los resultados se calcularán únicamente para la organización seleccionada.</p>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="kpi-grid" id="kpiGrid" aria-live="polite"></section>
+      <section class="tabs-wrap" id="tabsWrap" aria-label="Grupos de análisis"></section>
+      <section class="dashboard-panel" id="dashboardPanel" aria-live="polite">
+        <div class="empty-state">
+          <div class="empty-icon">⌁</div>
+          <h2>Selecciona una organización para consultar sus resultados.</h2>
+          <p>El visor presentará el perfil interno de la organización, sin comparaciones entre entidades.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="config.js"></script>
+  <script src="data-loader.js"></script>
+  <script src="transform.js"></script>
+  <script src="stats.js"></script>
+  <script src="insights.js"></script>
+  <script src="charts.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
